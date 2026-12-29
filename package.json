@@ -1,0 +1,15 @@
+{
+  "name": "@tikora/remote-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2",
+    "@types/node": "24.10.0"
+  }
+}
