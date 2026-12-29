@@ -21,7 +21,7 @@ test("default and screen-sharing profiles are view-only; unattended fails closed
 test("device addresses are ten digits and collision checked", async () => {
   const seen = new Set();
   const address = await createUniqueDeviceAddress(async value => seen.has(value));
-  assert.match(address, /^\d{10}$/);
+  assert.match(address, /^[1-9]\d{9}$/);
   seen.add(address);
   let calls = 0;
   const next = await createUniqueDeviceAddress(async value => {
@@ -29,5 +29,5 @@ test("device addresses are ten digits and collision checked", async () => {
     if (calls === 1) return true;
     return false;
   });
-  assert.match(next, /^\d{10}$/);
+  assert.match(next, /^[1-9]\d{9}$/);
 });
