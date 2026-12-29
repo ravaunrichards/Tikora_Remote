@@ -40,7 +40,7 @@ export async function createUniqueDeviceAddress(
   attempts = 20
 ): Promise<string> {
   for (let i = 0; i < attempts; i += 1) {
-    const address = String(randomInt(0, 1_000_000_000)).padStart(9, "0").padStart(10, "0");
+    const address = String(randomInt(1_000_000_000, 10_000_000_000)).toString();
     if (!(await exists(address))) return address;
   }
   throw new Error("Could not allocate a unique device address; retry later");
