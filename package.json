@@ -3,10 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "check:tikora-standard": "node scripts/check-tikora-functional-standard.mjs",
+    "pretest": "npm run check:tikora-standard",
+    "release:readiness": "node scripts/check-release-readiness.mjs"
   },
   "devDependencies": {
     "typescript": "7.1.2",
